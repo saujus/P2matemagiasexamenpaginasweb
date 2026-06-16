@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Menu Lateral - Terraria</title>
+    <style>
+        body {
+            background: 
+                radial-gradient(#737373 1.5px, transparent 1.5px), 
+                linear-gradient(to bottom, #1b4d14 0%, #3a2414 70%); 
+            background-size: 18px 18px, 100% 100%;
+            background-attachment: fixed;
+            font-family: 'Consolas', 'Courier New', Courier, monospace; 
+            color: #e0e0e0; 
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            height: 94vh; 
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 2px solid #5a3d28;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .link-regresar {
+            text-decoration: none;
+            display: inline-block;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .link-regresar:hover {
+            transform: scale(1.05); 
+        }
+
+        .menu-titulo {
+            font-size: 2.4em;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: block;
+            background: linear-gradient(to bottom, #26ff00 30%, #5a3d28 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(2px 2px 1px #000);
+        }
+
+        .sub-jefes {
+            font-size: 1.4em;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #ff2222;
+            display: block;
+            margin-top: 5px;
+            text-shadow: 2px 2px 0px #000;
+        }
+
+        nav {
+            display: flex;
+            flex-direction: column;
+            gap: 12px; 
+        }
+
+        nav a {
+            display: block;
+            text-decoration: none;
+            padding: 12px 15px;
+            border-radius: 4px;
+            background-color: rgba(0, 0, 0, 0.5); 
+            border: 1px solid #5a3d28;
+            transition: all 0.2s ease-in-out;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px #000;
+        }
+
+        nav a:hover {
+            background-color: rgba(0, 0, 0, 0.8);
+            transform: scale(1.03);
+            padding-left: 20px;
+        }
+
+        .rey-slime-link {
+            color: #3399ff !important;
+            border-left: 5px solid #3399ff;
+        }
+        .rey-slime-link:hover {
+            box-shadow: -5px 0 15px rgba(51, 153, 255, 0.4);
+        }
+
+        .ojo-link {
+            color: #ff3333 !important;
+            border-left: 5px solid #ff3333;
+        }
+        .ojo-link:hover {
+            box-shadow: -5px 0 15px rgba(255, 51, 51, 0.4);
+        }
+
+        /* Corrección del botón compuesto */
+        .cerebro-devorador-link {
+            border-left: 5px solid #cc33ff;
+        }
+
+        /* El texto interno ahora lleva el difuminado de forma segura */
+        .texto-difuminado {
+            background: linear-gradient(to right, #ff3333 0%, #cc33ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+        
+        .cerebro-devorador-link:hover {
+            box-shadow: -5px 0 15px rgba(204, 51, 255, 0.4);
+        }
+
+        footer {
+            margin-top: auto;
+            text-align: center;
+            font-size: 0.8em;
+            border-top: 1px solid #5a3d28;
+            padding-top: 15px;
+            color: #a37551;
+        }
+
+        .cobaq {
+            color: #e0e0e0;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <!-- PON AQUÍ TU COMANDO O RUTA PARA LA PÁGINA DE INICIO (MARCO DERECHO) -->
+        <a href="mder.html" target="principal" class="link-regresar">
+            <span class="menu-titulo">Terraria</span>
+        </a>
+        <span class="sub-jefes">Jefes</span>
+    </header>
+
+    <nav>
+        <!-- PON AQUÍ TU COMANDO O RUTA PARA EL REY SLIME -->
+        <a href="reyslime.html" target="principal" class="rey-slime-link">
+            Rey Slime
+        </a>
+         
+        <!-- PON AQUÍ TU COMANDO O RUTA PARA EL OJO DE CTHULHU -->
+        <a href="ojo.html" target="principal" class="ojo-link">
+            Ojo de Cthulhu
+        </a>
+
+        <!-- PON AQUÍ TU COMANDO O RUTA PARA CEREBRO DE CTHULHU / DEVORADOR DE MUNDOS -->
+        <a href="maldicion.html" target="principal" class="cerebro-devorador-link">
+            <span class="texto-difuminado">Cerebro de Cthulhu / Devorador de Mundos</span>
+        </a>
+    </nav>
+
+    <footer>
+        Sistema <span class="cobaq">COBAQ</span><br>
+        Activo 2026
+    </footer>
+
+</body>
+</html>

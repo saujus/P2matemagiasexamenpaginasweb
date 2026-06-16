@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ojo de Cthulhu - Guía de Jefes</title>
+    <style>
+        /* --- ESTILOS GENERALES --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Consolas', 'Courier New', Courier, monospace;
+        }
+
+        body {
+            background-color: #141419;
+            color: #e0e0e0;
+            padding: 30px;
+            line-height: 1.6;
+        }
+
+        /* --- ENCABEZADO --- */
+        .boss-header {
+            border-bottom: 3px solid #ff3333; /* Cambio a Rojo temático */
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .boss-title {
+            color: #ff3333; /* Cambio a Rojo temático */
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .difficulty-tag {
+            background-color: #1b4d14;
+            color: #26ff00;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            border: 1px solid #26ff00;
+        }
+
+        /* --- BOTONES DE NAVEGACIÓN RÁPIDA --- */
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .nav-buttons a {
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.85rem;
+            padding: 8px 15px;
+            border-radius: 4px;
+            transition: all 0.2s ease-in-out;
+            text-shadow: 1px 1px 1px #000;
+        }
+
+        .btn-menu {
+            background-color: #3a2414;
+            color: #26ff00;
+            border: 1px solid #5a3d28;
+        }
+        .btn-menu:hover {
+            background-color: #5a3d28;
+            transform: scale(1.03);
+        }
+
+        .btn-ojo {
+            background-color: #221212;
+            color: #ff3333;
+            border: 1px solid #ff3333;
+        }
+        .btn-ojo:hover {
+            background-color: #ff3333;
+            color: #fff;
+            transform: scale(1.03);
+        }
+
+        .btn-maldicion {
+            background-color: #1c1224;
+            color: #cc33ff;
+            border: 1px solid #cc33ff;
+        }
+        .btn-maldicion:hover {
+            background-color: #cc33ff;
+            color: #fff;
+            transform: scale(1.03);
+        }
+
+        /* --- DISTRIBUCIÓN EN COLUMNAS --- */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 30px;
+        }
+
+        /* --- COLUMNA PRINCIPAL (INFORMACIÓN) --- */
+        .info-section h2 {
+            color: #ffcc00;
+            font-size: 1.4rem;
+            margin: 25px 0 10px 0;
+            text-transform: uppercase;
+            border-left: 4px solid #ff3333; /* Borde rojo */
+            padding-left: 10px;
+        }
+
+        .info-section p {
+            margin-bottom: 15px;
+            text-align: justify;
+            color: #cccccc;
+        }
+
+        .info-section ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .info-section li {
+            margin-bottom: 8px;
+        }
+
+        /* --- FICHA TÉCNICA (LATERAL) --- */
+        .infobox {
+            background-color: #1c1c24;
+            border: 2px solid #ff3333; /* Contenedor rojo */
+            border-radius: 6px;
+            padding: 20px;
+            height: fit-content;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        .infobox-title {
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #fff;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+        }
+
+        .stat-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .stat-table td {
+            padding: 8px 0;
+            font-size: 0.9rem;
+        }
+
+        .stat-label {
+            color: #888;
+            font-weight: bold;
+            width: 45%;
+        }
+
+        .stat-value {
+            color: #fff;
+            text-align: right;
+        }
+
+        /* --- TABLA DE BOTINES (RECOMPENSAS) --- */
+        .loot-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background-color: #1c1c24;
+        }
+
+        .loot-table th, .loot-table td {
+            border: 1px solid #333;
+            padding: 10px;
+            text-align: left;
+        }
+
+        .loot-table th {
+            background-color: #22222b;
+            color: #ffcc00;
+        }
+
+        .loot-table tr:hover {
+            background-color: #252533;
+        }
+
+        .highlight-red {
+            color: #ff3333;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ENCABEZADO DE LA GUÍA -->
+    <header class="boss-header">
+        <h1 class="boss-title">Ojo de Cthulhu</h1>
+        <span class="difficulty-tag">Pre-Hardmode</span>
+    </header>
+
+    <!-- ZONA CENTRAL DE NAVEGACIÓN -->
+    <div class="nav-buttons">
+        <a href="mder.html" class="btn-menu">← Volver al Inicio</a>
+        <a href="reyslime.html" class="btn-ojo" style="color: #3399ff; border-color: #3399ff; background-color: #121a24;">← Rey Slime</a>
+        <a href="maldicion.html" class="btn-maldicion">Cerebro / Devorador →</a>
+    </div>
+
+    <!-- CUERPO CON GRID DE DOS COLUMNAS -->
+    <div class="content-grid">
+        
+        <!-- COLUMNA IZQUIERDA: DETALLES DE LA WIKI -->
+        <main class="info-section">
+            <h2>Descripción</h2>
+            <p>
+                El <span class="highlight-red">Ojo de Cthulhu</span> suele ser el primer jefe principal al que se enfrentan los jugadores en su aventura. Es un gigantesco ojo volador rodeado de zarcillos sangrientos que vigila constantemente desde la oscuridad nocturna. Su combate sirve como la primera gran prueba para comprobar si tus armas y arenas de combate están listas para los desafíos reales.
+            </p>
+
+            <h2>Métodos de Invocación</h2>
+            <p>Este jefe puede aparecer o ser invocado utilizando los siguientes métodos durante la noche (7:30 PM a 4:30 AM):</p>
+            <ul>
+                <li><strong>Invocación Manual:</strong> Utilizando un <span style="color: #ff3333;">Ojo sospechoso</span> únicamente durante las horas nocturnas.</li>
+                <li><strong>Aparición Natural:</strong> Tiene una probabilidad de 1 entre 3 (33.3%) de aparecer al inicio de cada noche si el jugador tiene más de 200 puntos de vida, más de 10 de defensa, cuenta con al menos 4 NPCs habitando en casas y no ha sido derrotado aún en ese mundo.</li>
+            </ul>
+
+            <h2>Comportamiento en Combate</h2>
+            <p>El combate consta de dos fases claramente diferenciadas marcadas por su salud:</p>
+            <p>
+                <strong>Primera Fase (100% - 50% de vida):</strong> El jefe flota por encima del jugador e intenta embestir de forma consecutiva tres veces seguidas. Entre cada ciclo de embestidas, permanece estático en el aire y genera múltiples "Sirvientes de Cthulhu" (pequeños ojos voladores que atraviesan bloques) para distraerte.
+            </p>
+            <p>
+                <strong>Segunda Fase (Menos del 50% de vida):</strong> El ojo sufre una violenta transformación: su iris se rasga por completo desvelando una enorme boca con dientes afilados. En este estado pierde toda su defensa, deja de invocar esbirros, pero sus embestidas se vuelven mucho más veloces, erráticas y agresivas a medida que le queda menos vida.
+            </p>
+
+            <h2>Botín Destacado (Recompensas)</h2>
+            <p>Al caer derrotado, dejará caer materiales corruptos o carmesíes dependiendo de la naturaleza de tu mundo:</p>
+            
+            <table class="loot-table">
+                <thead>
+                    <tr>
+                        <th>Objeto</th>
+                        <th>Probabilidad</th>
+                        <th>Utilidad / Descripción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="color: #ff3333;">Mineral de Demonita / Carmesí</td>
+                        <td>100%</td>
+                        <td>Mineral base necesario para forjar las primeras herramientas y armas de alto nivel del Pre-Hardmode.</td>
+                    </tr>
+                    <tr>
+                        <td style="color: #ffcc00;">Semillas Corruptas / Carmesí</td>
+                        <td>100%</td>
+                        <td>Permiten expandir de forma manual los biomas malditos del mapa o crear pociones especiales.</td>
+                    </tr>
+                    <tr>
+                        <td>Gafas de Aviador</td>
+                        <td>3.12%</td>
+                        <td>Un objeto estético clásico muy raro para personalizar el aspecto visual de tu personaje.</td>
+                    </tr>
+                    <tr>
+                        <td style="color: #cc33ff;">Escudo de Cthulhu (Modo Experto)</td>
+                        <td>100% (Bolsa)</td>
+                        <td>Accesorio indispensable que te otorga la habilidad de realizar una embestida rápida hacia adelante, dañando enemigos y dándote frames de invulnerabilidad.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </main>
+
+        <!-- COLUMNA DERECHA: FICHA TÉCNICA (INFOBOX) -->
+        <aside class="infobox">
+            <div class="infobox-title">Estadísticas del Jefe</div>
+            <table class="stat-table">
+                <tr>
+                    <td class="stat-label">Vida (Normal)</td>
+                    <td class="stat-value" style="color: #26ff00;">2,800</td>
+                </tr>
+                <tr>
+                    <td class="stat-label">Vida (Experto)</td>
+                    <td class="stat-value" style="color: #ffcc00;">3,640</td>
+                </tr>
+                <tr>
+                    <td class="stat-label">Vida (Maestro)</td>
+                    <td class="stat-value" style="color: #ff3333;">4,641</td>
+                </tr>
+                <tr>
+                    <td class="stat-label">Daño Fase 1</td>
+                    <td class="stat-value">15 (Normal)</td>
+                </tr>
+                <tr>
+                    <td class="stat-label">Daño Fase 2</td>
+                    <td class="stat-value">23 (Normal)</td>
+                </tr>
+                <tr>
+                    <td class="stat-label">Defensa (Fase 1)</td>
+                    <td class="stat-value">12</td>
+                </tr>
+                <tr>
+                    <td class="stat-label">Defensa (Fase 2)</td>
+                    <td class="stat-value" style="color: #ff3333;">0</td>
+                </tr>
+            </table>
+        </aside>
+
+    </div>
+
+</body>
+</html>

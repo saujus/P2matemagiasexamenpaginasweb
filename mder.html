@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terraria - Proyecto Videojuegos</title>
+    <style>
+        /* --- ESTILOS GENERALES (Pantalla Completa) --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        body {
+            /* Imagen de fondo de referencia: mder.jpg */
+            background-image: url('mder.jpg'); 
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: #e0e0e0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- SECCIÓN SUPERIOR --- */
+        .top-section {
+            background-color: rgba(20, 20, 20, 0.95);
+            border-bottom: 4px solid #9b2c2c;
+            width: 100%;
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: flex-start; 
+        }
+
+        .main-header-title {
+            color: #ffffff;
+            padding: 20px 40px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        /* --- SECCIÓN INFERIOR: CONTENIDO ENFOCADO --- */
+        .main-content {
+            display: flex;
+            flex-grow: 1;
+            width: 100%;
+        }
+
+        .landscape-viewport {
+            flex-grow: 1;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+
+        /* Tarjeta central limpia con transparencia */
+        .content-card {
+            background-color: rgba(15, 15, 15, 0.9);
+            border: 2px solid #9b2c2c;
+            border-radius: 8px;
+            padding: 35px;
+            box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(6px);
+            width: 100%;
+            max-width: 850px;
+        }
+
+        .content-card h2 {
+            font-size: 1.4rem;
+            color: #ffcc00;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #9b2c2c;
+            padding-bottom: 8px;
+            text-transform: uppercase;
+            text-shadow: 1px 1px 3px black;
+        }
+
+        .content-card h2:first-of-type {
+            margin-top: 0;
+        }
+
+        .game-description {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: #f0f0f0;
+            text-align: justify;
+            margin-bottom: 15px;
+        }
+
+        .game-description-extended {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: #e0e0e0;
+            text-align: justify;
+            margin-bottom: 25px;
+        }
+
+        /* Lista de Jefes y Botones de Guía */
+        .boss-list {
+            list-style: none;
+        }
+
+        .boss-item {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .boss-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .boss-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px black;
+        }
+
+        .boss-btn {
+            display: inline-block;
+            font-size: 0.9rem;
+            font-weight: bold;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 4px;
+            border: 1px solid transparent;
+            background-color: rgba(0, 0, 0, 0.7);
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        /* --- NUEVOS EFECTOS HOVER POR JEFE --- */
+        
+        /* Rey Slime (Azul) */
+        .btn-slime { color: #3399ff; border-color: #0066cc; }
+        .btn-slime:hover { background-color: #0066cc; color: #ffffff; box-shadow: 0 0 15px #0066cc; }
+
+        /* Ojo de Cthulhu (Rojo) */
+        .btn-eye { color: #ff3333; border-color: #cc0000; }
+        .btn-eye:hover { background-color: #cc0000; color: #ffffff; box-shadow: 0 0 15px #cc0000; }
+
+        /* Devorador / Cerebro (Difuminado Rojo a Morado de Izquierda a Derecha) */
+        .btn-eater { 
+            color: #ff55bb; 
+            border-color: #993399; 
+        }
+        .btn-eater:hover { 
+            background: linear-gradient(to right, #cc0000, #660099); 
+            color: #ffffff; 
+            border-color: transparent;
+            box-shadow: 0 0 15px #993399; 
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- MENÚ SUPERIOR (Alineado a la izquierda) -->
+    <header class="top-section">
+        <h1 class="main-header-title">PRE-HARDMODE</h1>
+    </header>
+
+    <!-- CUERPO PRINCIPAL -->
+    <main class="main-content">
+        <div class="landscape-viewport">
+            
+            <article class="content-card">
+                <h2>Descripción del Juego</h2>
+                <p class="game-description">
+                    Terraria es un aclamado juego de aventura, construcción y supervivencia en 2D desarrollado por Re-Logic. En este vasto universo, te sitúan como la última esperanza de un mundo que se encuentra al borde del colapso tras los estragos históricos provocados por entidades ancestrales como el Moon Lord. Debido al inmenso e inestable poder desatado en el territorio, tu misión principal como jugador es explorar las profundidades de la tierra, impedir el avance implacable de la Corrupción o el Carmesí, y contener a las fuerzas oscuras que amenazan con consumir el ecosistema por completo.
+                </p>
+                <p class="game-description-extended">
+                    Para sobrevivir y prosperar, tendrás que dominar la minería de valiosos minerales, la creación de potentes armaduras y la edificación de estructuras seguras para atraer a distintos colonos y comerciantes (NPCs) que te apoyarán en tu travesía. Cada rincón del mapa esconde biomas únicos plagados de trampas, tesoros y peligros letales. El progreso no es sencillo: para avanzar de la relativa calma inicial a las verdaderas pesadillas del Hardmode, primero deberás derrotar a los imponentes guardianes del Pre-Hardmode, recolectar sus almas y demostrar que posees la fuerza necesaria para salvar este mundo pixelado.
+                </p>
+
+                <h2>Guías de Jefes Disponibles</h2>
+                <ul class="boss-list">
+                    <li class="boss-item">
+                        <span class="boss-name" style="color: #3399ff;">Rey Slime</span>
+                        <a href="reyslime.html" class="boss-btn btn-slime">ENTRAR A LA GUÍA</a>
+                    </li>
+                    <li class="boss-item">
+                        <span class="boss-name" style="color: #ff3333;">Ojo de Cthulhu</span>
+                        <a href="ojo.html" class="boss-btn btn-eye">ENTRAR A LA GUÍA</a>
+                    </li>
+                    <li class="boss-item">
+                        <span class="boss-name" style="color: #ff55bb;">Devorador de Mundos / Cerebro de Cthulhu</span>
+                        <a href="maldicion.html" class="boss-btn btn-eater">ENTRAR A LA GUÍA</a>
+                    </li>
+                </ul>
+            </article>
+
+        </div>
+    </main>
+
+</body>
+</html>

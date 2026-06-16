@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Rey Slime - Guía de Jefes</title>
+    <style>
+        /* --- ESTILOS GENERALES --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Consolas', 'Courier New', Courier, monospace;
+        }
+
+        body {
+            background-color: #141419;
+            color: #e0e0e0;
+            padding: 30px;
+            line-height: 1.6;
+        }
+
+        /* --- ENCABEZADO --- */
+        .boss-header {
+            border-bottom: 3px solid #3399ff; 
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .boss-title {
+            color: #3399ff;
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .difficulty-tag {
+            background-color: #1b4d14;
+            color: #26ff00;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            border: 1px solid #26ff00;
+        }
+
+        /* --- BOTONES DE NAVEGACIÓN RÁPIDA --- */
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .nav-buttons a {
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.85rem;
+            padding: 8px 15px;
+            border-radius: 4px;
+            transition: all 0.2s ease-in-out;
+            text-shadow: 1px 1px 1px #000;
+        }
+
+        .btn-menu {
+            background-color: #3a2414;
+            color: #26ff00;
+            border: 1px solid #5a3d28;
+        }
+        .btn-menu:hover {
+            background-color: #5a3d28;
+            transform: scale(1.03);
+        }
+
+        .btn-ojo {
+            background-color: #221212;
+            color: #ff3333;
+            border: 1px solid #ff3333;
+        }
+        .btn-ojo:hover {
+            background-color: #ff3333;
+            color: #fff;
+            transform: scale(1.03);
+        }
+
+        .btn-maldicion {
+            background-color: #1c1224;
+            color: #cc33ff;
+            border: 1px solid #cc33ff;
+        }
+        .btn-maldicion:hover {
+            background-color: #cc33ff;
+            color: #fff;
+            transform: scale(1.03);
+        }
+
+        /* --- DISTRIBUCIÓN EN COLUMNAS --- */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 30px;
+        }
+
+        /* --- COLUMNA PRINCIPAL (INFORMACIÓN) --- */
+        .info-section h2 {
+            color: #ffcc00;
+            font-size: 1.4rem;
+            margin: 25px 0 10px 0;
+            text-transform: uppercase;
+            border-left: 4px solid #3399ff;
+            padding-left: 10px;
+        }
+
+        .info-section p {
+            margin-bottom: 15px;
+            text-align: justify;
+            color: #cccccc;
+        }
+
+        .info-section ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .info-section li {
+            margin-bottom: 8px;
+        }
+
+        /* --- FICHA TÉCNICA (LATERAL) --- */
+        .infobox {
+            background-color: #1c1c24;
+            border: 2px solid #3399ff;
+            border-radius: 6px;
+            padding: 20px;
+            height: fit-content;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        .infobox-title {
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #fff;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+        }
+
+        .stat-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .stat-table td {
+            padding: 8px 0;
+            font-size: 0.9rem;
+        }
+
+        .stat-label {
+            color: #888;
+            font-weight: bold;
+            width: 45%;
+        }
+
+        .stat-value {
+            color: #fff;
+            text-align: right;
+        }
+
+        /* --- TABLA DE BOTINES (RECOMPENSAS) --- */
+        .loot-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background-color: #1c1c24;
+        }
+
+        .loot-table th, .loot-table td {
+            border: 1px solid #333;
+            padding: 10px;
+            text-align: left;
+        }
+
+        .loot-table th {
+            background-color: #22222b;
+            color: #ffcc00;
+        }
+
+        .loot-table tr:hover {
+            background-color: #252533;
+        }
+
+        .highlight-blue {
+            color: #3399ff;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ENCABEZADO DE LA GUÍA -->
+    <header class="boss-header">
+        <h1 class="boss-title">Rey Slime</h1>
+        <span class="difficulty-tag">Pre-Hardmode</span>
+    </header>
+
+    <!-- ======================================================================= -->
+    <!-- ZONA CENTRAL DE NAVEGACIÓN Y CAMBIO DE PÁGINAS                         -->
+    <!-- Aquí modificas el valor dentro de href="" para enlazar tus archivos    -->
+    <!-- ======================================================================= -->
+    <div class="nav-buttons">
+        
+        <!-- 1. CAMBIO PARA VOLVER AL MARCO PRINCIPAL (INICIO) -->
+        <a href="mder.html" class="btn-menu">← Volver al Inicio</a>
+        
+        <!-- 2. CAMBIO DE PÁGINA HACIA EL OJO DE CTHULHU -->
+        <a href="ojo.html" class="btn-ojo">Ojo de Cthulhu →</a>
+        
+        <!-- 3. CAMBIO DE PÁGINA HACIA EL CEREBRO / DEVORADOR -->
+        <a href="maldicion.html" class="btn-maldicion">Cerebro / Devorador →</a>
+        
+    </div>
+    <!-- ======================================================================= -->
+
+    <!-- CUERPO CON GRID DE DOS COLUMNAS -->
+    <div class="content-grid">
+        
+        <!-- COLUMNA IZQUIERDA: DETALLES DE LA WIKI -->
+        <main class="info-section">
+            <h2>Descripción</h2>
+            <p>
+                El <span class="highlight-blue">Rey Slime</span> es un jefe opcional del Modo Normal (Pre-Hardmode). Se presenta como un slime azul de proporciones masivas (aproximadamente unas 16 veces más grande que un slime normal) que lleva una corona de oro brillante en su cabeza y resguarda en su interior el cuerpo inerte de un ninja ninja atrapado.
+            </p>
+
+            <h2>Métodos de Invocación</h2>
+            <p>Este jefe puede aparecer de tres maneras diferentes en tu mundo:</p>
+            <ul>
+                <li><strong>Invocación Manual:</strong> Usando una <span style="color: #ffcc00;">Corona de slime</span> en cualquier momento del día y en cualquier bioma.</li>
+                <li><strong>Lluvia de Slimes:</strong> Si derrotas a 150 slimes durante este evento aleatorio (o 75 si ya lo has derrotado antes), el Rey Slime caerá del cielo de inmediato.</li>
+                <li><strong>Aparición Casual:</strong> Tiene una probabilidad muy baja (1/300) de aparecer de forma natural en los tercios laterales del mapa (este u oeste), siempre que haya césped y sea de día.</li>
+            </ul>
+
+            <h2>Comportamiento en Combate</h2>
+            <p>
+                A pesar de su imponente tamaño, su patrón de movimiento es predecible pero peligroso si te dejas acorralar. Da saltos normales y, cada pocos saltos, realiza un salto gigante.
+            </p>
+            <p>
+                <strong>Teletransportación:</strong> Si construyes una plataforma muy alta o te alejas demasiado a una zona donde no pueda alcanzarte saltando, se encogerá y se teletransportará justo encima o al lado de tu posición actual. 
+            </p>
+            <p>
+                <strong>Invocación de Esbirros:</strong> A medida que va perdiendo puntos de vida, el Rey Slime se reduce de tamaño y genera múltiples Slimes Azules y Slimes Espinosos para defenderse, lo que puede saturar rápidamente tu campo de batalla.
+            </p>
+
+            <h2>Botín Destacado (Recompensas)</h2>
+            <p>Al ser derrotado, siempre soltará una o varias piezas útiles para la movilidad y la estética:</p>
+            
+            <table class="loot-table">
+                <thead>
+                    <tr>
+                        <th>Objeto</th>
+                        <th>Probabilidad</th>
+                        <th>Utilidad / Descripción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="color: #ff3333;">Montura de Slime (Silla de montar viscosa)</td>
+                        <td>25%</td>
+                        <td>Te permite montar un slime que salta alto y aplasta enemigos desde el aire.</td>
+                    </tr>
+                    <tr>
+                        <td style="color: #3399ff;">Gancho de Slime</td>
+                        <td>33.3%</td>
+                        <td>Un gancho de tres puntas excelente para la movilidad inicial.</td>
+                    </tr>
+                    <tr>
+                        <td>Pistola de Slime</td>
+                        <td>33.3%</td>
+                        <td>Arma cómica que dispara ráfagas de gel que mojan a jugadores y enemigos.</td>
+                    </tr>
+                    <tr>
+                        <td style="color: #d4a373;">Armadura de Ninja (Piezas)</td>
+                        <td>100% (Una pieza)</td>
+                        <td>Suelta al azar los pantalones, la camiseta o la capucha del ninja atrapado.</td>
+                    </tr>
+                    <tr>
+                        <td style="color: #cc33ff;">Gel Real (Modo Experto)</td>
+                        <td>100% (Bolsa)</td>
+                        <td>Accesorio exclusivo que vuelve amigables a todos los slimes comunes del juego.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </main>
+
+        <!-- COLUMNA DERECHA: FICHA TÉCNICA (INFOBOX) -->
+        <aside class="infobox">
+            <div class="infobox-title">Estadísticas del Jefe</div>
+            <table class="stat-table">
+                <tr>
+                    <td class="stat-label">Vida (Normal)</td>
+                    <td class="stat-value" style="color: #26ff00;">2,000</td>
+                </tr>
+                <tr>
+                    <td class="stat-label">Vida (Experto)</td>
+                    <td class="stat-value" style="color: #ffcc00;">2,800</td>
+                </tr>
+                <tr>
+                    <td class="stat-label">Vida (Maestro)</td>
+                    <td class="stat-value" style="color: #ff3333;">3,570</td>
+                </tr>
+                <tr>
+                    <td class="stat-label">Daño</td>
+                    <td class="stat-value">40 (Normal)</td>
+                </tr>
+                <tr>
+                    <td class="stat-label">Defensa</td>
+                    <td class="stat-value">10</td>
+                </tr>
+                <tr>
+                    <td class="stat-label">Inmune a</td>
+                    <td class="stat-value" style="color: #ff3333;">Confusión</td>
+                </tr>
+            </table>
+        </aside>
+
+    </div>
+
+</body>
+</html>

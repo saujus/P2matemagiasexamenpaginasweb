@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devorador y Cerebro - Guía de Jefes</title>
+    <style>
+        /* --- ESTILOS GENERALES --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Consolas', 'Courier New', Courier, monospace;
+        }
+
+        body {
+            background-color: #141419;
+            color: #e0e0e0;
+            padding: 30px;
+            line-height: 1.6;
+        }
+
+        /* --- ENCABEZADO CON DEGRADADO --- */
+        .boss-header {
+            position: relative;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Línea divisoria con degradado de Izquierda a Derecha (Rojo a Morado) */
+        .boss-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(to right, #cc0000, #660099);
+        }
+
+        .boss-title {
+            background: linear-gradient(to right, #ff3333, #cc33ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 2.2rem;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .difficulty-tag {
+            background-color: #1b4d14;
+            color: #26ff00;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            border: 1px solid #26ff00;
+        }
+
+        /* --- BOTONES DE NAVEGACIÓN RÁPIDA --- */
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .nav-buttons a {
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.85rem;
+            padding: 8px 15px;
+            border-radius: 4px;
+            transition: all 0.2s ease-in-out;
+            text-shadow: 1px 1px 1px #000;
+        }
+
+        .btn-menu {
+            background-color: #3a2414;
+            color: #26ff00;
+            border: 1px solid #5a3d28;
+        }
+        .btn-menu:hover {
+            background-color: #5a3d28;
+            transform: scale(1.03);
+        }
+
+        .btn-slime {
+            background-color: #121a24;
+            color: #3399ff;
+            border: 1px solid #3399ff;
+        }
+        .btn-slime:hover {
+            background-color: #3399ff;
+            color: #fff;
+            transform: scale(1.03);
+        }
+
+        .btn-ojo {
+            background-color: #221212;
+            color: #ff3333;
+            border: 1px solid #ff3333;
+        }
+        .btn-ojo:hover {
+            background-color: #ff3333;
+            color: #fff;
+            transform: scale(1.03);
+        }
+
+        /* --- DISTRIBUCIÓN EN COLUMNAS --- */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 30px;
+        }
+
+        /* --- COLUMNA PRINCIPAL (INFORMACIÓN) --- */
+        .info-section h2 {
+            color: #ffcc00;
+            font-size: 1.4rem;
+            margin: 25px 0 10px 0;
+            text-transform: uppercase;
+            border-left: 4px solid #993399;
+            padding-left: 10px;
+        }
+
+        /* Detalle específico para diferenciar subtítulos malditos */
+        .info-section h2.crimson-sub { border-left-color: #cc0000; }
+
+        .info-section p {
+            margin-bottom: 15px;
+            text-align: justify;
+            color: #cccccc;
+        }
+
+        .info-section ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .info-section li {
+            margin-bottom: 8px;
+        }
+
+        /* --- FICHA TÉCNICA LATERAL (INFOBOX) --- */
+        .infobox {
+            background-color: #1c1c24;
+            border: 2px solid transparent;
+            border-image: linear-gradient(to bottom, #cc0000, #660099) 1;
+            border-radius: 6px;
+            padding: 20px;
+            height: fit-content;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        .infobox-title {
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #fff;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+        }
+
+        .stat-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .stat-table td {
+            padding: 6px 0;
+            font-size: 0.85rem;
+        }
+
+        .stat-label {
+            color: #888;
+            font-weight: bold;
+            width: 50%;
+        }
+
+        .stat-value {
+            color: #fff;
+            text-align: right;
+        }
+
+        .stat-divider {
+            border-top: 1px dashed #444;
+            padding-top: 10px !important;
+            margin-top: 10px;
+        }
+
+        /* --- TABLA DE BOTINES --- */
+        .loot-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background-color: #1c1c24;
+        }
+
+        .loot-table th, .loot-table td {
+            border: 1px solid #333;
+            padding: 10px;
+            text-align: left;
+        }
+
+        .loot-table th {
+            background-color: #22222b;
+            color: #ffcc00;
+        }
+
+        .loot-table tr:hover {
+            background-color: #252533;
+        }
+
+        .highlight-mix {
+            background: linear-gradient(to right, #ff3333, #cc33ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ENCABEZADO DE LA GUÍA -->
+    <header class="boss-header">
+        <h1 class="boss-title">Devorador / Cerebro</h1>
+        <span class="difficulty-tag">Pre-Hardmode</span>
+    </header>
+
+    <!-- ZONA CENTRAL DE NAVEGACIÓN -->
+    <div class="nav-buttons">
+        <a href="mder.html" class="btn-menu">← Volver al Inicio</a>
+        <a href="reyslime.html" class="btn-slime">← Rey Slime</a>
+        <a href="ojo.html" class="btn-ojo">← Ojo de Cthulhu</a>
+    </div>
+
+    <!-- CUERPO CON GRID DE DOS COLUMNAS -->
+    <div class="content-grid">
+        
+        <!-- COLUMNA IZQUIERDA: DETALLES DE LA WIKI -->
+        <main class="info-section">
+            <h2>El Gran Dilema de los Biomas</h2>
+            <p>
+                A diferencia de otros jefes, el <span class="highlight-mix">Devorador de Mundos</span> y el <span class="highlight-mix">Cerebro de Cthulhu</span> son jefes exclusivos y contrapartes directas. El enemigo al que te enfrentarás dependerá enteramente de la maldición que posea tu mapa: la Corrupción (Morado) o el Carmesí (Rojo). Ambos resguardan los componentes cruciales para manufacturar el pico que te permitirá picar Hellstone.
+            </p>
+
+            <h2 class="crimson-sub">Cerebro de Cthulhu (Mundos Carmesíes)</h2>
+            <p>
+                Se manifiesta como un enorme cerebro flotante rodeado por una densa aura de misterio. Su combate se desarrolla en el corazón de las cavernas carmesíes y consta de dos etapas:
+            </p>
+            <ul>
+                <li><strong>Fase 1 (Invulnerable):</strong> El cerebro es completamente inmune a tus ataques. Estará acompañado por una nube de esbirros flotantes llamados "Acosadores". Tu única meta aquí es erradicarlos a todos usando armas con daño en área.</li>
+                <li><strong>Fase 2 (Vulnerable):</strong> Al perder sus esbirros, el cerebro se abre exponiendo un gran ojo interno. Comenzará a teletransportarse agresivamente a tu alrededor creando ilusiones ópticas falsas para confundir tu puntería.</li>
+            </ul>
+
+            <h2>Devorador de Mundos (Mundos Corruptos)</h2>
+            <p>
+                Es una colosal y terrorífica criatura con aspecto de gusano segmentado que excava a velocidades vertiginosas a través de los bloques de la Corrupción.
+            </p>
+            <ul>
+                <li><strong>Cuerpo Segmentado:</strong> El jefe está compuesto por una cabeza, múltiples cuerpos y una cola (más de 50 segmentos en total). Cada sección posee su propia barra de vida independiente.</li>
+                <li><strong>División en Cadena:</strong> Si destruyes un segmento intermedio del cuerpo, el gusano no morirá; en su lugar, se dividirá en dos gusanos más pequeños completamente funcionales, lo que puede llenar tu arena de enemigos si no concentras el fuego en los extremos.</li>
+            </ul>
+
+            <h2>Métodos de Invocación</h2>
+            <p>Ambos comparten mecánicas idénticas de invocación dentro de sus respectivos biomas:</p>
+            <ul>
+                <li><strong>Rompiendo Orbes/Corazones:</strong> Destruyendo 3 Orbes Sombríos (en la Corrupción) o 3 Corazones Latientes (en el Carmesí) usando un martillo o explosivos.</li>
+                <li><strong>Invocación Manual:</strong> Utilizando <span style="color: #cc33ff;">Comida para gusanos</span> en la Corrupción, o una <span style="color: #ff3333;">Espina dorsal sangrienta</span> estando en el Carmesí.</li>
+            </ul>
+
+            <h2>Botín Destacado (Recompensas compartidas)</h2>
+            <table class="loot-table">
+                <thead>
+                    <tr>
+                        <th>Objeto</th>
+                        <th>Origen</th>
+                        <th>Utilidad / Descripción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="color: #cc33ff;">Escama de las sombras</td>
+                        <td>Devorador</td>
+                        <td>Material orgánico necesario junto a la Demonita para fabricar la armadura de las sombras.</td>
+                    </tr>
+                    <tr>
+                        <td style="color: #ff3333;">Muestra de tejido</td>
+                        <td>Cerebro</td>
+                        <td>Componente biológico clave para forjar las herramientas y la armadura Carmesí.</td>
+                    </tr>
+                    <tr>
+                        <td style="color: #ffcc00;">Bufanda de la lentitud (Experto)</td>
+                        <td>Devorador</td>
+                        <td>Accesorio excelente que mitiga directamente un 17% de todo el daño que reciba tu personaje.</td>
+                    </tr>
+                    <tr>
+                        <td style="color: #ffcc00;">Cerebro de la confusión (Experto)</td>
+                        <td>Cerebro</td>
+                        <td>Otorga una probabilidad de esquivar ataques enemigos por completo y confundirlos.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </main>
+
+        <!-- COLUMNA DERECHA: FICHA TÉCNICA COMPARTIDA -->
+        <aside class="infobox">
+            <div class="infobox-title" style="color: #ff3333;">Cerebro de Cthulhu</div>
+            <table class="stat-table">
+                <tr>
+                    <td class="stat-label">Vida (Normal)</td>
+                    <td class="stat-value">1,250</td>
+                </tr>
+                <tr>
+                    <td class="stat-label">Vida (Experto)</td>
+                    <td class="stat-value">2,125</td>
+                </tr>
+                <tr>
+                    <td class="stat-label">Vida (Maestro)</td>
+                    <td class="stat-value">2,709</td>
+                </tr>
+                <tr>
+                    <td class="stat-label">Defensa</td>
+                    <td class="stat-value">14</td>
+                </tr>
+            </table>
+
+            <div class="infobox-title stat-divider" style="color: #cc33ff;">Devorador de Mundos</div>
+            <table class="stat-table">
+                <tr>
+                    <td class="stat-label">Vida (Normal)</td>
+                    <td class="stat-value">7,485 (Total)</td>
+                </tr>
+                <tr>
+                    <td class="stat-label">Vida (Experto)</td>
+                    <td class="stat-value">10,479</td>
+                </tr>
+                <tr>
+                    <td class="stat-label">Vida (Maestro)</td>
+                    <td class="stat-value">13,347</td>
+                </tr>
+                <tr>
+                    <td class="stat-label">Defensa (Cabeza)</td>
+                    <td class="stat-value" style="color: #ff3333;">2</td>
+                </tr>
+                <tr>
+                    <td class="stat-label">Defensa (Cuerpo)</td>
+                    <td class="stat-value">4</td>
+                </tr>
+            </table>
+        </aside>
+
+    </div>
+
+</body>
+</html>
